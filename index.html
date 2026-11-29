@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pablo Sánchez Fernández · Portfolio</title>
+  <meta name="description" content="Portfolio de Pablo Sánchez Fernández, estudiante de Desarrollo de Aplicaciones Multiplataforma (DAM) en CESUR Málaga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #f7f8fc;
+      --tarjeta: #ffffff;
+      --texto: #1d2333;
+      --suave: #5d6478;
+      --azul: #3b6fd8;
+      --azul-claro: #e8f0ff;
+      --verde: #1f9d6b;
+      --verde-claro: #e3f6ee;
+      --rosa: #d9467a;
+      --rosa-claro: #fde8f0;
+      --ambar: #c27a00;
+      --ambar-claro: #fff3dc;
+      --borde: #e4e7f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    a { color: var(--azul); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .contenedor { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Menú ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247, 248, 252, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borde);
+    }
+    nav .contenedor { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    nav .logo { font-weight: 800; font-size: 1.1rem; color: var(--texto); }
+    nav .logo span { color: var(--azul); }
+    nav ul { display: flex; gap: 20px; list-style: none; }
+    nav ul a { color: var(--suave); font-weight: 500; font-size: 0.95rem; }
+
+    /* ---------- Portada ---------- */
+    .portada { padding: 80px 0 60px; }
+    .etiqueta {
+      display: inline-block; background: var(--azul-claro); color: var(--azul);
+      font-weight: 700; font-size: 0.85rem; padding: 4px 14px; border-radius: 20px; margin-bottom: 18px;
+    }
+    .portada h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; letter-spacing: -1px; margin-bottom: 14px; }
+    .portada h1 span { color: var(--azul); }
+    .portada p { font-size: 1.15rem; color: var(--suave); max-width: 620px; margin-bottom: 26px; }
+    .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+    .boton {
+      display: inline-block; padding: 11px 22px; border-radius: 12px; font-weight: 700;
+      background: var(--azul); color: #fff;
+    }
+    .boton.secundario { background: var(--tarjeta); color: var(--texto); border: 1px solid var(--borde); }
+    .boton:hover { text-decoration: none; opacity: 0.9; }
+
+    /* ---------- Secciones ---------- */
+    section { padding: 50px 0; }
+    section h2 { font-size: 1.8rem; margin-bottom: 6px; letter-spacing: -0.5px; }
+    .subtitulo { color: var(--suave); margin-bottom: 26px; }
+
+    .rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .tarjeta {
+      background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 22px;
+    }
+    .tarjeta h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .tarjeta p { color: var(--suave); font-size: 0.97rem; }
+
+    /* Sobre mí */
+    .sobre-mi { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    .datos { list-style: none; }
+    .datos li { padding: 8px 0; border-bottom: 1px solid var(--borde); display: flex; justify-content: space-between; gap: 10px; }
+    .datos li:last-child { border-bottom: none; }
+    .datos b { color: var(--texto); }
+    .datos span { color: var(--suave); text-align: right; }
+
+    /* Tecnologías */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { font-size: 0.88rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
+    .c-azul { background: var(--azul-claro); color: var(--azul); }
+    .c-verde { background: var(--verde-claro); color: var(--verde); }
+    .c-rosa { background: var(--rosa-claro); color: var(--rosa); }
+    .c-ambar { background: var(--ambar-claro); color: var(--ambar); }
+
+    /* Proyectos */
+    .proyecto .icono {
+      width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; margin-bottom: 14px;
+    }
+    .proyecto .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .proyecto .tags span {
+      font-family: "JetBrains Mono", monospace; font-size: 0.75rem; background: var(--fondo);
+      border: 1px solid var(--borde); padding: 2px 8px; border-radius: 8px; color: var(--suave);
+    }
+    .proyecto a { font-weight: 700; font-size: 0.95rem; }
+
+    /* Línea de tiempo */
+    .linea { border-left: 3px solid var(--azul-claro); padding-left: 22px; }
+    .hito { position: relative; margin-bottom: 22px; }
+    .hito::before {
+      content: ""; position: absolute; left: -31px; top: 6px; width: 15px; height: 15px;
+      border-radius: 50%; background: var(--azul); border: 3px solid var(--fondo);
+    }
+    .hito .fecha { font-size: 0.85rem; font-weight: 700; color: var(--azul); }
+    .hito h3 { font-size: 1.05rem; }
+    .hito p { color: var(--suave); font-size: 0.95rem; }
+
+    /* Contacto */
+    .contacto { text-align: center; background: var(--azul-claro); border-radius: 20px; padding: 40px 20px; }
+    .contacto p { color: var(--suave); margin-bottom: 20px; }
+    .contacto .botones { justify-content: center; }
+
+    footer { text-align: center; color: var(--suave); font-size: 0.85rem; padding: 30px 0 40px; }
+
+    /* Móvil */
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      .sobre-mi { grid-template-columns: 1fr; }
+      .rejilla { grid-template-columns: 1fr; }
+      .portada { padding: 50px 0 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== MENÚ ===== -->
+  <nav>
+    <div class="contenedor">
+      <a href="#" class="logo">Pablo<span>.</span></a>
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#tecnologias">Tecnologías</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== PORTADA ===== -->
+  <header class="portada">
+    <div class="contenedor">
+      <span class="etiqueta">Estudiante de DAM · CESUR Málaga</span>
+      <h1>Hola, soy <span>Pablo Sánchez</span>.<br>Aprendo a crear software.</h1>
+      <p>Estudio Desarrollo de Aplicaciones Multiplataforma en formación dual. Empecé desde cero y me encanta entender cómo funcionan las cosas: programar, bases de datos, servidores y redes.</p>
+      <div class="botones">
+        <a href="#proyectos" class="boton">Ver mis proyectos</a>
+        <a href="#contacto" class="boton secundario">Contactar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SOBRE MÍ ===== -->
+  <section id="sobre-mi">
+    <div class="contenedor">
+      <h2>Sobre mí</h2>
+      <p class="subtitulo">Quién soy y qué me mueve.</p>
+      <div class="sobre-mi">
+        <div class="tarjeta">
+          <h3>De la hostelería al código</h3>
+          <p>Antes de DAM trabajé de camarero, cajero y socorrista. De ahí me llevo saber trabajar en equipo, tratar con la gente y adaptarme rápido. Ahora aplico esas mismas ganas a la programación: me gusta montar cosas reales, romperlas, arreglarlas y entender el porqué.</p>
+        </div>
+        <div class="tarjeta">
+          <ul class="datos">
+            <li><b>Ubicación</b><span>Nerja, Málaga</span></li>
+            <li><b>Estudios</b><span>1.º DAM (dual)</span></li>
+            <li><b>Centro</b><span>CESUR Málaga</span></li>
+            <li><b>Inglés</b><span>Buen nivel</span></li>
+            <li><b>Carnet</b><span>A y B</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECNOLOGÍAS ===== -->
+  <section id="tecnologias">
+    <div class="contenedor">
+      <h2>Tecnologías</h2>
+      <p class="subtitulo">Con lo que trabajo en clase y en mis proyectos.</p>
+      <div class="rejilla">
+        <div class="tarjeta">
+          <h3>Programación</h3>
+          <div class="chips">
+            <span class="chip c-azul">Java</span>
+            <span class="chip c-azul">POO y herencia</span>
+            <span class="chip c-azul">IntelliJ IDEA</span>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Bases de datos</h3>
+          <div class="chips">
+            <span class="chip c-verde">SQL</span>
+            <span class="chip c-verde">MySQL</span>
+            <span class="chip c-verde">Oracle</span>
+            <span class="chip c-verde">MongoDB</span>
+            <span class="chip c-verde">Modelo E/R</span>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Web y marcas</h3>
+          <div class="chips">
+            <span class="chip c-rosa">HTML</span>
+            <span class="chip c-rosa">CSS</span>
+            <span class="chip c-rosa">XML</span>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Herramientas y sistemas</h3>
+          <div class="chips">
+            <span class="chip c-ambar">Git y GitHub</span>
+            <span class="chip c-ambar">Docker</span>
+            <span class="chip c-ambar">Linux</span>
+            <span class="chip c-ambar">SSH</span>
+            <span class="chip c-ambar">Redes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROYECTOS ===== -->
+  <section id="proyectos">
+    <div class="contenedor">
+      <h2>Proyectos</h2>
+      <p class="subtitulo">Cosas que he montado yo mismo.</p>
+      <div class="rejilla">
+
+        <div class="tarjeta proyecto">
+          <div class="icono c-azul">S</div>
+          <h3>Servidor casero</h3>
+          <p>Convertí un PC antiguo en un servidor: se enciende a distancia (Wake-on-LAN), se controla por SSH y ejecuta varios servicios en contenedores Docker: un centro multimedia, una copia de seguridad de fotos y un laboratorio de MySQL para clase.</p>
+          <div class="tags"><span>Docker</span><span>Windows</span><span>SSH</span><span>Tailscale</span><span>MySQL</span></div>
+        </div>
+
+        <div class="tarjeta proyecto">
+          <div class="icono c-verde">L</div>
+          <h3>Laboratorio Linux</h3>
+          <p>Reutilicé un MacBook Air de 2015 con arranque dual macOS + Linux Mint. Lo configuré como servidor ligero siempre encendido, con acceso por SSH con llaves y un servidor web nginx.</p>
+          <div class="tags"><span>Linux Mint</span><span>nginx</span><span>SSH</span><span>Bash</span></div>
+        </div>
+
+        <div class="tarjeta proyecto">
+          <div class="icono c-rosa">M</div>
+          <h3>Guía de Málaga</h3>
+          <p>Página web de una guía turística de Málaga, hecha para el módulo de Lenguajes de Marcas.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span></div>
+          <!-- CAMBIA el enlace cuando subas la guía a GitHub -->
+          <a href="#">Ver proyecto →</a>
+        </div>
+
+        <div class="tarjeta proyecto">
+          <div class="icono c-ambar">J</div>
+          <h3>Ejercicios de Java</h3>
+          <p>Mis prácticas de Programación: estructuras de control, validación de datos, programación orientada a objetos, herencia, enum y arrays.</p>
+          <div class="tags"><span>Java</span><span>POO</span><span>IntelliJ</span></div>
+          <!-- CAMBIA el enlace cuando subas tus ejercicios a GitHub -->
+          <a href="#">Ver código →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRAYECTORIA ===== -->
+  <section id="trayectoria">
+    <div class="contenedor">
+      <h2>Trayectoria</h2>
+      <p class="subtitulo">Formación y experiencia.</p>
+      <div class="linea">
+        <div class="hito">
+          <div class="fecha">2024 – actualidad</div>
+          <h3>CFGS Desarrollo de Aplicaciones Multiplataforma (dual)</h3>
+          <p>CESUR Málaga</p>
+        </div>
+        <div class="hito">
+          <div class="fecha">2024 – 2026</div>
+          <h3>Camarero</h3>
+          <p>Atención al cliente y trabajo en equipo bajo presión.</p>
+        </div>
+        <div class="hito">
+          <div class="fecha">2023</div>
+          <h3>Cajero · Mercadona</h3>
+          <p>Atención al público y gestión de caja.</p>
+        </div>
+        <div class="hito">
+          <div class="fecha">2021 – 2022</div>
+          <h3>Socorrista</h3>
+          <p>Título de primeros auxilios.</p>
+        </div>
+        <div class="hito">
+          <div class="fecha">2020 – 2022</div>
+          <h3>Grado Medio en Administración</h3>
+          <p>IES Sierra Almijara, Nerja</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section id="contacto">
+    <div class="contenedor">
+      <div class="contacto">
+        <h2>¿Hablamos?</h2>
+        <p>Busco aprender y aportar en una empresa durante mi formación dual.</p>
+        <div class="botones">
+          
+          <a href="https://github.com/Pablosf8" class="boton">Mi GitHub</a>
+          <!-- Si quieres, pon aquí tu LinkedIn o tu email: href="mailto:tu-correo@..." -->
+          <a href="#" class="boton secundario">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Hecho a mano con HTML y CSS · Pablo Sánchez Fernández · 2026
+  </footer>
+
+</body>
+</html>
